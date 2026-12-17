@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Log, temp, dan artefak lokal
+*.log
+*.tmp
+*.bak
+*.dmp
+*.dmp.log
+*.orig
+
+# File rahasia / kredensial lokal (jangan di-push)
+.env
+.env.*
+*secret*
+*credential*
+*password*

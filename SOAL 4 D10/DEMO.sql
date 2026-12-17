@@ -1,0 +1,58 @@
+SHOW CON_NAME;
+SELECT USER AS current_user FROM dual;
+
+SELECT 'USERS' AS nama_tabel, COUNT(*) AS jml_baris FROM USERS
+UNION ALL SELECT 'WORKSPACES',        COUNT(*) FROM WORKSPACES
+UNION ALL SELECT 'WORKSPACE_MEMBERS', COUNT(*) FROM WORKSPACE_MEMBERS
+UNION ALL SELECT 'MILESTONES',        COUNT(*) FROM MILESTONES
+UNION ALL SELECT 'TASKS',             COUNT(*) FROM TASKS
+UNION ALL SELECT 'TASK_STATUS_LOG',   COUNT(*) FROM TASK_STATUS_LOG;
+
+
+
+
+SELECT task_id, title, status
+FROM TASKS
+WHERE task_id = 1;
+
+SAVEPOINT sp_demo_awal;
+
+UPDATE TASKS
+SET title = title || ' [DEMO]'
+WHERE task_id = 1;
+
+
+SELECT task_id, title, status
+FROM TASKS
+WHERE task_id = 1;
+
+
+ROLLBACK TO sp_demo_awal;
+ROLLBACK;
+
+
+SELECT task_id, title, status
+FROM TASKS
+WHERE task_id = 1;
+
+
+
+
+SELECT view_name
+FROM user_views
+ORDER BY view_name;
+
+
+SELECT object_name, object_type, status
+FROM user_objects
+WHERE object_type IN ('VIEW', 'TRIGGER', 'PROCEDURE', 'FUNCTION')
+ORDER BY object_type, object_name;
+
+
+
+SELECT 'USERS' AS nama_tabel, COUNT(*) AS jml_baris FROM USERS
+UNION ALL SELECT 'WORKSPACES',        COUNT(*) FROM WORKSPACES
+UNION ALL SELECT 'WORKSPACE_MEMBERS', COUNT(*) FROM WORKSPACE_MEMBERS
+UNION ALL SELECT 'MILESTONES',        COUNT(*) FROM MILESTONES
+UNION ALL SELECT 'TASKS',             COUNT(*) FROM TASKS
+UNION ALL SELECT 'TASK_STATUS_LOG',   COUNT(*) FROM TASK_STATUS_LOG;
